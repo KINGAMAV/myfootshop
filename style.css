@@ -1,0 +1,417 @@
+/* --- Variables & Base --- */
+:root {
+    --primary-color: #1a472a; /* Vert Forêt / Équipe */
+    --secondary-color: #ff6b00; /* Orange Vif / Accent */
+    --grey-light: #f8f9fa;
+    --grey-medium: #ddd;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* --- Navbar & Hero --- */
+.navbar {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.6rem;
+    color: white !important;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a3d 100%);
+    color: white;
+    padding: 100px 0; /* Augmenté pour l'impact */
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #e55d00;
+    border-color: #e55d00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background-color: #5a6268; /* Un gris plus neutre que le bleu par défaut de Bootstrap */
+    border-color: #5a6268;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #494e53;
+    border-color: #494e53;
+}
+
+/* --- Cart Icon --- */
+.cart-icon {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 50%;
+    width: 22px; /* Légèrement plus grand */
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+/* --- Sections & Titles --- */
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px; /* Plus épais */
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+}
+
+/* --- Product Cards --- */
+.category-badge {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.product-card {
+    border: 1px solid var(--grey-medium);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-image-container {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.product-image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.product-card:hover .img-front {
+    opacity: 0;
+}
+
+.product-card:hover .img-back {
+    opacity: 1;
+}
+
+.img-front {
+    opacity: 1;
+}
+
+.img-back {
+    opacity: 0;
+}
+
+.product-price {
+    color: var(--secondary-color);
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.1rem;
+}
+
+.badge-promo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #dc3545; /* Rouge pour la promo */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* --- Filters & Inputs --- */
+.filter-section {
+    background-color: var(--grey-light);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.size-selector, .quantity-selector {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.size-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--grey-medium);
+    background: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.size-btn:hover {
+    border-color: var(--secondary-color);
+}
+
+.size-btn.active {
+    border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 0 5px rgba(255,107,0,0.5);
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+}
+
+.personalization-box {
+    background-color: #f3fcf5; /* Vert très clair pour mettre en évidence la gratuité */
+    border: 1px dashed var(--primary-color);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* --- Live Preview Styles --- */
+.preview-container {
+    position: relative;
+    max-width: 100%;
+    margin: auto;
+}
+
+.preview-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.custom-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* Permet de cliquer à travers l'overlay si besoin */
+    display: none; /* Cacher par défaut */
+}
+
+.custom-number {
+    position: absolute;
+    top: 25%; /* Ajuster la position du numéro */
+    font-size: 6rem;
+    font-weight: 900;
+    color: white; /* Couleur par défaut (sera ajustée en JS) */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    opacity: 0.85;
+    transition: all 0.2s;
+}
+
+.custom-name {
+    position: absolute;
+    top: 50%; /* Ajuster la position du nom */
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white; /* Couleur par défaut (sera ajustée en JS) */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    transition: all 0.2s;
+}
+
+
+/* --- Cart Modal --- */
+.cart-item-list {
+    transition: background-color 0.2s;
+}
+
+.cart-item-list:hover {
+    background-color: var(--grey-light);
+}
+
+
+/* --- Checkout Step Indicator --- */
+.step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    position: relative;
+    padding-top: 10px;
+}
+
+.step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    right: 5%;
+    height: 3px;
+    background-color: var(--grey-medium);
+    z-index: 0;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    color: #6c757d;
+    transition: color 0.3s;
+}
+
+.step i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+    background-color: white; /* Pour masquer la ligne sous l'icône */
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.step.active {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.step.completed {
+    color: var(--primary-color);
+}
+
+.step.completed::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    z-index: 0;
+}
+
+/* --- Payment Method Selection --- */
+.payment-method {
+    border: 2px solid var(--grey-medium);
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.payment-method:hover {
+    border-color: var(--secondary-color);
+    background-color: #fffaf7;
+}
+
+.payment-method.active {
+    border-color: var(--secondary-color);
+    background-color: #fff5f0;
+    box-shadow: 0 0 5px rgba(255,107,0,0.3);
+}
+
+.payment-method .form-check-input {
+    margin-top: 0.5rem;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 50px 0 20px;
+    margin-top: 60px;
+}
+
+footer h5, footer h6 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+footer a {
+    color: #eee !important;
+}
+
+footer a:hover {
+    color: var(--secondary-color) !important;
+}
