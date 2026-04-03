@@ -109,7 +109,7 @@ function generateStars(rating) {
 }
 
 // =================================================================
-// 🖼️ RENDU DES PRODUITS (à partir de la DB simulée)
+// RENDU DES PRODUITS (à partir de la DB simulée)
 // =================================================================
 
 function renderProducts() {
@@ -178,7 +178,7 @@ function showBackImage(container, show) {
 
 
 // =================================================================
-// 🗂️ FILTRAGE
+// FILTRAGE
 // =================================================================
 
 function applyFilters() {
@@ -251,7 +251,7 @@ function resetFilters() {
 }
 
 // =================================================================
-// 🛒 GESTION DES PRODUITS ET DU PANIER
+//  GESTION DES PRODUITS ET DU PANIER
 // =================================================================
 
 /**
